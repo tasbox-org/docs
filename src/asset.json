@@ -344,8 +344,8 @@
       ]
     },
     {
-      "name": "MapEntity",
-      "description": "Internal structure of `Map` representing properties of an entity to spawn.",
+      "name": "ExternalAssetEntity",
+      "description": "Internal structure of `Map` representing an entity in the world.",
       "properties": [
         {
           "name": "position",
@@ -358,22 +358,75 @@
           "type": "Quaternion"
         },
         {
-          "name": "asset",
-          "description": "Optional asset to spawn at the entity's position and orientation.",
-          "type": "Asset3d"
+          "name": "assetIndex",
+          "description": "Index of an embedded asset to spawn at the entity's position and orientation.",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "EmbeddedAssetEntity",
+      "description": "Internal structure of `Map` representing an entity in the world.",
+      "properties": [
+        {
+          "name": "position",
+          "description": "Position of the entity in world space.",
+          "type": "vector"
+        },
+        {
+          "name": "orientation",
+          "description": "Orientation of the entity in world space.",
+          "type": "Quaternion"
+        },
+        {
+          "name": "scale",
+          "description": "Scale of the entity in world space.",
+          "type": "vector"
+        },
+        {
+          "name": "assetPath",
+          "description": "Path to the asset in the virtual filesystem.",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "Entities",
+      "description": "Internal structure of `Map` containing the various types of entities which may be created on load",
+      "properties": [
+        {
+          "name": "embeddedAssets",
+          "description": "Entities referencing assets embedded within the map.",
+          "type": {
+            "type": "array",
+            "items": "EmbeddedAssetEntity"
+          }
+        },
+        {
+          "name": "externalAssets",
+          "description": "Entities referencing assets in the virtual filesystem.",
+          "type": {
+            "type": "array",
+            "items": "ExternalAssetEntity"
+          }
         }
       ]
     },
     {
       "name": "Map",
-      "description": "A map containing many entities.",
+      "description": "A map containing several entities and baked-in assets.",
       "properties": [
         {
           "name": "entities",
           "description": "List of entities in the map.",
+          "type": "Entities"
+        },
+        {
+          "name": "assets",
+          "description": "List of embedded assets in the map.",
           "type": {
             "type": "array",
-            "items": "MapEntity"
+            "items": "Asset3d"
           }
         }
       ]
