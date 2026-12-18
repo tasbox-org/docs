@@ -63,6 +63,20 @@
           "type": "boolean",
           "optional": true,
           "defaultValue": true
+        },
+        {
+          "name": "scale",
+          "description": "The scale of the root entity.",
+          "type": "vector",
+          "optional": true,
+          "defaultValue": "vector.one"
+        },
+        {
+          "name": "shouldForceStatic",
+          "description": "Whether to force all rigid bodies in the asset to be immovable.",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": false
         }
       ],
       "returns": [
@@ -86,7 +100,7 @@
       "returns": [
         {
           "name": "entities",
-          "description": "List of the entities created",
+          "description": "List of the root entities created",
           "type": {
             "type": "array",
             "items": "entity"
